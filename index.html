@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClientForce AI — 3-Day Power Promo Campaign</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #222222;
+      --border: #2a2a2a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-light: #3b82f6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --badge-bg: #1e293b;
+      --tag-green: #166534;
+      --tag-green-text: #bbf7d0;
+      --tag-blue: #1e3a5f;
+      --tag-blue-text: #93c5fd;
+      --tag-orange: #7c2d12;
+      --tag-orange-text: #fed7aa;
+      --tag-purple: #3b0764;
+      --tag-purple-text: #e9d5ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR ─────────────────────────────────────── */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 0 40px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      padding: 0 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-brand .product-name {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent-light);
+    }
+
+    .sidebar-brand .campaign-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .sidebar-meta {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-item svg { flex-shrink: 0; opacity: .7; }
+
+    .sidebar-label {
+      padding: 0 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .nav-list { list-style: none; }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background .15s, color .15s;
+      border-left: 2px solid transparent;
+    }
+
+    .nav-item a:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .nav-item a.active {
+      background: rgba(37,99,235,.1);
+      color: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: var(--badge-bg);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item a.active .nav-num {
+      background: rgba(37,99,235,.25);
+      color: var(--accent-light);
+    }
+
+    .nav-stage {
+      font-size: 10px;
+      color: #4b5563;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* ─── MAIN CONTENT ────────────────────────────────── */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 48px 40px 80px;
+      max-width: 820px;
+    }
+
+    /* ─── CAMPAIGN HEADER ─────────────────────────────── */
+    .campaign-header {
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .campaign-header .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37,99,235,.15);
+      border: 1px solid rgba(37,99,235,.3);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .campaign-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .campaign-header .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .header-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .chip-blue { background: var(--tag-blue); color: var(--tag-blue-text); }
+    .chip-green { background: var(--tag-green); color: var(--tag-green-text); }
+    .chip-orange { background: var(--tag-orange); color: var(--tag-orange-text); }
+    .chip-purple { background: var(--tag-purple); color: var(--tag-purple-text); }
+
+    /* ─── EMAIL CARDS ─────────────────────────────────── */
+    .email-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 32px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+
+    .email-card:hover { border-color: #3a3a3a; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .email-num-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(37,99,235,.2);
+      border: 1px solid rgba(37,99,235,.35);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .card-header-text { flex: 1; min-width: 0; }
+
+    .card-email-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .card-timing {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stage-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .stage-presell    { background: var(--tag-purple); color: var(--tag-purple-text); }
+    .stage-prewebinar { background: var(--tag-blue);   color: var(--tag-blue-text);   }
+    .stage-cartopen   { background: var(--tag-green);  color: var(--tag-green-text);  }
+    .stage-scarcity   { background: var(--tag-orange); color: var(--tag-orange-text); }
+    .stage-finalpush  { background: var(--tag-orange); color: var(--tag-orange-text); }
+    .stage-finalclose { background: #7f1d1d; color: #fecaca; }
+
+    .card-body { padding: 24px; }
+
+    /* Subject lines */
+    .subjects-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #4b5563;
+      margin-bottom: 10px;
+    }
+
+    .subject-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .subject-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+
+    .subject-line:hover { border-color: #3a3a3a; }
+
+    .sl-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: rgba(37,99,235,.2);
+      border: 1px solid rgba(37,99,235,.3);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-light);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .sl-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Divider */
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 24px;
+    }
+
+    /* Email body */
+    .body-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #4b5563;
+      margin-bottom: 14px;
+    }
+
+    .email-body-text {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 20px;
+    }
+
+    /* CTA button */
+    .cta-row {
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .cta-btn:hover { background: var(--accent-hover); }
+
+    /* Card footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--surface2);
+      border-top: 1px solid var(--border);
+    }
+
+    .word-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      border: 1px solid #1e3a5f;
+      color: var(--tag-blue-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    /* ─── SCHEDULE TABLE ──────────────────────────────── */
+    .schedule-section {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .schedule-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+
+    .schedule-table td {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      vertical-align: top;
+    }
+
+    .schedule-table tr:nth-child(even) td { background: #141414; }
+
+    /* ─── MOBILE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        position: static;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px 0;
+      }
+
+      .sidebar-brand, .sidebar-meta { padding: 0 16px 16px; }
+      .sidebar-label { padding: 0 16px; }
+      .nav-item a { padding: 9px 16px; }
+
+      .main { padding: 28px 16px 60px; }
+      .campaign-header h1 { font-size: 24px; }
+
+      .card-header { flex-wrap: wrap; gap: 10px; }
+      .stage-badge { margin-top: 2px; }
+      .card-footer { flex-direction: column; gap: 8px; align-items: flex-start; }
+
+      .schedule-table { font-size: 12px; }
+      .schedule-table th, .schedule-table td { padding: 8px 10px; }
+    }
+
+    /* ─── SCROLLBAR ───────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="product-name">ClientForce AI</div>
+    <div class="campaign-name">3-Day Power Promo</div>
+  </div>
+
+  <div class="sidebar-meta">
+    <div class="meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      April 9–11, 2026
+    </div>
+    <div class="meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      6 Emails
+    </div>
+    <div class="meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Hot Clickers List
+    </div>
+    <div class="meta-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Webinar Apr 10 10AM ET
+    </div>
+  </div>
+
+  <div class="sidebar-label">Emails</div>
+  <ul class="nav-list">
+    <li class="nav-item"><a href="#email-1"><span class="nav-num">1</span> Thu Apr 9, Evening<span class="nav-stage">Presell</span></a></li>
+    <li class="nav-item"><a href="#email-2"><span class="nav-num">2</span> Fri Apr 10, 8AM<span class="nav-stage">Pre-Web</span></a></li>
+    <li class="nav-item"><a href="#email-3"><span class="nav-num">3</span> Fri Apr 10, 1PM<span class="nav-stage">Cart</span></a></li>
+    <li class="nav-item"><a href="#email-4"><span class="nav-num">4</span> Sat Apr 11, 10AM<span class="nav-stage">Scarcity</span></a></li>
+    <li class="nav-item"><a href="#email-5"><span class="nav-num">5</span> Sat Apr 11, 6PM<span class="nav-stage">Final</span></a></li>
+    <li class="nav-item"><a href="#email-6"><span class="nav-num">6</span> Sat Apr 11, 9PM<span class="nav-stage">Close</span></a></li>
+    <li class="nav-item"><a href="#schedule"><span class="nav-num" style="font-size:9px;">📅</span> Schedule</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- CAMPAIGN HEADER -->
+  <header class="campaign-header">
+    <div class="eyebrow">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Affiliate Campaign Preview
+    </div>
+    <h1>ClientForce AI</h1>
+    <p class="subtitle">3-Day Power Promo — 6 Emails — Hot Clickers List</p>
+    <div class="header-chips">
+      <span class="chip chip-blue">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Webinar: April 10 · 10AM ET
+      </span>
+      <span class="chip chip-green">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        6 Email Sequence
+      </span>
+      <span class="chip chip-orange">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Hot Clickers List
+      </span>
+      <span class="chip chip-purple">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Apr 9–11, 2026
+      </span>
+    </div>
+  </header>
+
+  <!-- ─── EMAIL 1 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-1">
+    <div class="card-header">
+      <div class="email-num-badge">1</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 1</div>
+        <div class="card-timing">Thursday, April 9 — Evening</div>
+      </div>
+      <span class="stage-badge stage-presell">Presell</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">What if you sold this to clients?</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">Tomorrow, sales changes again</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">Your next client offer is here</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+Most agencies are still selling the same tired stuff: more leads, more content, more appointments.
+
+But what happens when you can sell the entire sales operation instead?
+
+That is what grabbed me here.
+
+Tomorrow at 10AM ET, I am joining a live training on a new kind of AI that does not just help with sales copy or outreach. It actually runs the whole thing. It finds leads, follows up, sends proposals, and keeps working while your client sleeps.
+
+If you are an agency owner or marketer, think about what that means.
+
+You could offer this as a monthly service. Charge $500 to $2,000 per client. Help businesses stop leaking deals because nobody followed up fast enough. And instead of you building everything from scratch, the AI handles the heavy lifting.
+
+That is the real shift. AI is moving from assistant to operator.
+
+If you want to see how this works before everyone else catches on, register for tomorrow's webinar here:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Register for Webinar
+        </a>
+      </div>
+      <div class="email-body-text">P.S. The webinar is tomorrow at 10AM ET. If you want an offer you can actually sell this quarter, this is worth seeing live.</div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        188 words
+      </span>
+      <span class="footer-note">Presell · Webinar registration push</span>
+    </div>
+  </article>
+
+  <!-- ─── EMAIL 2 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-2">
+    <div class="card-header">
+      <div class="email-num-badge">2</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 2</div>
+        <div class="card-timing">Friday, April 10 — 8:00 AM ET</div>
+      </div>
+      <span class="stage-badge stage-prewebinar">Pre-Webinar</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">We go live in 2 hours</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">The AI call demo is the big one</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">This is not another chatbot demo</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+We go live in 2 hours, and there is one part of this that I cannot stop thinking about.
+
+It makes real AI voice calls.
+
+Not the clunky robocall nonsense you ignore in 2 seconds. I am talking about natural conversations that can handle objections, answer questions, follow up with leads, and book meetings.
+
+That is the moment I realized this is bigger than another AI tool.
+
+If you work with clients, imagine offering a sales system that emails, texts, follows up, sends proposals, and now even calls leads for them. If you run your own business, imagine never losing a deal because someone forgot to follow up on time.
+
+The crazy part is this runs across email, WhatsApp, SMS, LinkedIn, and voice, all from one setup.
+
+Today's webinar starts at 10AM ET. Show up live, see the voice piece, and pay attention to how fast this could turn into a service you can sell.
+
+Register here:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Join Live Webinar
+        </a>
+      </div>
+      <div class="email-body-text">P.S. The live demo starts in 2 hours. If you miss it, you miss the fastest way to understand why this converts differently.</div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        183 words
+      </span>
+      <span class="footer-note">Pre-Webinar · Attendance push</span>
+    </div>
+  </article>
+
+  <!-- ─── EMAIL 3 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-3">
+    <div class="card-header">
+      <div class="email-num-badge">3</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 3</div>
+        <div class="card-timing">Friday, April 10 — 1:00 PM ET</div>
+      </div>
+      <span class="stage-badge stage-cartopen">Cart Open</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">Cart open, this is the one</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">Why I am recommending this</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">You saw it. Now move fast</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+The cart is officially open.
+
+If you watched the webinar, you already saw why I am paying attention to this. This is not another AI wrapper with a fancy landing page. It is a real sales machine that can prospect, follow up, call leads, send dynamic proposals, and keep conversations moving without needing a full team behind it.
+
+For agency owners, this is an offer you can resell. For business owners, this is how you stop losing deals to slow response times and inconsistent follow-up. For everyone, the done-for-you setup is the kicker. You can get rolling in under 10 minutes with the playbooks.
+
+And if you buy through my link, you also get my full $1,382 bonus stack:
+
+- 40 DFY Campaign Playbook Pack, $197 value
+- Standalone Business Manager Software, $397 value
+- 20+ Ready-Made Proposal Templates, $197 value
+- Psychology of Buyer Responses course, $197 value
+- DFY Integrations Workflow Pack, $197 value
+- 80+ AI Employees, $197 value
+
+Grab it here before launch pricing disappears:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Get ClientForce AI + Bonuses
+        </a>
+      </div>
+      <div class="email-body-text">P.S. If you want the best shot at making this pay for itself fast, stack the software with my bonuses and move while launch pricing is still live.</div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        194 words
+      </span>
+      <span class="footer-note">Cart Open · Conversion push</span>
+    </div>
+  </article>
+
+  <!-- ─── EMAIL 4 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-4">
+    <div class="card-header">
+      <div class="email-num-badge">4</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 4</div>
+        <div class="card-timing">Saturday, April 11 — 10:00 AM ET</div>
+      </div>
+      <span class="stage-badge stage-scarcity">Scarcity</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">24 hours left on this</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">Agencies are already deploying this</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">Your competitors do not have this yet</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+You have about 24 hours left to get in on this.
+
+And I think a lot of people still have not fully processed what the opportunity is.
+
+Agency owners are already looking at this as a new monthly service. Not a one-time setup fee. Not another low-ticket add-on. A real recurring offer that helps clients get leads, follow up instantly, make AI voice calls, send proposals, and close more business with less manual work.
+
+If you own a business, the value is just as obvious. This gives you 100% follow-up consistency, faster conversions from AI voice outreach, and one place to manage email, WhatsApp, and call transcripts.
+
+What I like most is that it is not complicated to launch. The done-for-you playbooks make it realistic to get started fast.
+
+And yes, my bonus stack is still included if you grab it through my link: playbooks, proposal templates, workflow packs, Business Manager Software, Psychology of Buyer Responses, and 80+ AI Employees.
+
+Get in here before the window closes:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Claim Before Window Closes
+        </a>
+      </div>
+      <div class="email-body-text">P.S. Timing matters with offers like this. The edge is biggest before everyone else starts pitching the same thing.</div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        189 words
+      </span>
+      <span class="footer-note">Scarcity · 24-hour push</span>
+    </div>
+  </article>
+
+  <!-- ─── EMAIL 5 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-5">
+    <div class="card-header">
+      <div class="email-num-badge">5</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 5</div>
+        <div class="card-timing">Saturday, April 11 — 6:00 PM ET</div>
+      </div>
+      <span class="stage-badge stage-finalpush">Final Push</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">Closing in a few hours</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">10 minutes to set up, months to profit</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">Do not leave this on the table</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+This closes in a few hours, so let me make it simple.
+
+The setup takes about 10 minutes.
+
+After that, the AI can handle prospecting, follow-up, proposals, outreach across multiple channels, and even voice conversations that help move deals forward. It does not get tired. It does not forget. It does not let leads sit cold for three days because someone on your team got busy.
+
+If you are an agency, one client can cover this for the next 12 months. Everything after that is upside. If you are a business owner, this can replace a huge chunk of the sales workload and keep your pipeline moving around the clock.
+
+And if you buy through my link before it closes, you still get my bonus stack, worth $1,382, including the DFY playbooks, Business Manager Software, proposal templates, buyer psychology course, workflow pack, and 80+ AI Employees.
+
+If you have been on the fence, this is your moment:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Get In Before Close
+        </a>
+      </div>
+      <div class="email-body-text">P.S. The easiest money is often attached to the offer you almost ignored. This one has real service revenue written all over it.</div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        183 words
+      </span>
+      <span class="footer-note">Final Push · Hours before close</span>
+    </div>
+  </article>
+
+  <!-- ─── EMAIL 6 ─────────────────────────────────────── -->
+  <article class="email-card" id="email-6">
+    <div class="card-header">
+      <div class="email-num-badge">6</div>
+      <div class="card-header-text">
+        <div class="card-email-label">Email 6</div>
+        <div class="card-timing">Saturday, April 11 — 9:00 PM ET</div>
+      </div>
+      <span class="stage-badge stage-finalclose">Final Close</span>
+    </div>
+    <div class="card-body">
+      <div class="subjects-label">Subject Lines</div>
+      <div class="subject-lines">
+        <div class="subject-line"><span class="sl-label">A</span><span class="sl-text">Closing tonight</span></div>
+        <div class="subject-line"><span class="sl-label">B</span><span class="sl-text">Last call on this</span></div>
+        <div class="subject-line"><span class="sl-label">C</span><span class="sl-text">Final hours, then it is gone</span></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="body-label">Email Body</div>
+      <div class="email-body-text">Hi {{ subscriber.first_name }},
+
+Closing tonight.
+
+If you want the AI sales system that finds leads, follows up, makes voice calls, sends proposals, and gives you something you can sell to clients for monthly revenue, this is your last shot.
+
+My bonus stack is included if you use my link.
+
+Get in here now:</div>
+      <div class="cta-row">
+        <a class="cta-btn" href="#" onclick="return false;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          [AFF_LINK] — Final Chance, Closing Tonight
+        </a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="word-count-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        53 words
+      </span>
+      <span class="footer-note">Final Close · Short-form last chance</span>
+    </div>
+  </article>
+
+  <!-- ─── SCHEDULE TABLE ─────────────────────────────── -->
+  <section class="schedule-section" id="schedule">
+    <h2 class="section-title">📅 Send Schedule Summary</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date &amp; Time</th>
+          <th>Stage</th>
+          <th>Goal</th>
+          <th>Words</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Thu Apr 9 · Evening</td>
+          <td><span class="stage-badge stage-presell" style="font-size:10px;padding:3px 7px;">Presell</span></td>
+          <td>Webinar registration push</td>
+          <td>188</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Fri Apr 10 · 8:00 AM ET</td>
+          <td><span class="stage-badge stage-prewebinar" style="font-size:10px;padding:3px 7px;">Pre-Webinar</span></td>
+          <td>Live attendance push</td>
+          <td>183</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Fri Apr 10 · 1:00 PM ET</td>
+          <td><span class="stage-badge stage-cartopen" style="font-size:10px;padding:3px 7px;">Cart Open</span></td>
+          <td>Conversion push with bonus stack</td>
+          <td>194</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Sat Apr 11 · 10:00 AM ET</td>
+          <td><span class="stage-badge stage-scarcity" style="font-size:10px;padding:3px 7px;">Scarcity</span></td>
+          <td>24-hour urgency push</td>
+          <td>189</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Sat Apr 11 · 6:00 PM ET</td>
+          <td><span class="stage-badge stage-finalpush" style="font-size:10px;padding:3px 7px;">Final Push</span></td>
+          <td>Hours-before-close push</td>
+          <td>183</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>Sat Apr 11 · 9:00 PM ET</td>
+          <td><span class="stage-badge stage-finalclose" style="font-size:10px;padding:3px 7px;">Final Close</span></td>
+          <td>Short-form last chance</td>
+          <td>53</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('[id^="email-"], #schedule');
+  const navLinks = document.querySelectorAll('.nav-item a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
